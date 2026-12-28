@@ -3,6 +3,7 @@ import { BodegaAurreraAdapter } from '@/infrastructure/adapters/BodegaAurreraAda
 import { WalmartAdapter } from '@/infrastructure/adapters/WalmartAdapter';
 import { BuscadorOfertasService } from '@/application/services/BuscadorOfertasService';
 import { CatalogoCacheRepo } from '@/infrastructure/cache/CatalogoCacheRepo';
+export const dynamic = 'force-dynamic';
 
 const servicio = new BuscadorOfertasService([
   new BodegaAurreraAdapter(),
