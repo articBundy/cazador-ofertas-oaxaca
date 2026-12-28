@@ -1,9 +1,8 @@
-import { NextResponse } from 'next/server';
+import { NextRequest, NextResponse } from 'next/server';
 import { BodegaAurreraAdapter } from '@/infrastructure/adapters/BodegaAurreraAdapter';
 import { WalmartAdapter } from '@/infrastructure/adapters/WalmartAdapter';
 import { BuscadorOfertasService } from '@/application/services/BuscadorOfertasService';
 import { CatalogoCacheRepo } from '@/infrastructure/cache/CatalogoCacheRepo';
-export const dynamic = 'force-dynamic';
 
 const servicio = new BuscadorOfertasService([
   new BodegaAurreraAdapter(),
@@ -11,8 +10,14 @@ const servicio = new BuscadorOfertasService([
 ]);
 const cacheRepo = new CatalogoCacheRepo();
 
-export async function GET() {
-  const categorias = ['despensa', 'aceite', 'atun', 'leche', 'arroz', 'frijol', 'jabon', 'papel'];
+export async function GET(request: NextRequest) {
+  const { searchParams } = new URL(request.url);
+  const categoriaUnica = searchParams.get('cat')?.trim();
+
+  const categorias = categoriaUnica
+    ? [categoriaUnica]
+    : ['despensa', 'aceite', 'atun', 'leche', 'arroz', 'frijol', 'jabon', 'papel'];
+
   const listas = await Promise.all(
     categorias.map((cat) => servicio.buscarEnTiendas(cat, 'todas'))
   );
