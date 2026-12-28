@@ -45,22 +45,22 @@ export default function HomePage() {
     : productos;
 
   return (
-    <main className="min-h-screen bg-gray-50 p-6">
+    <main className="min-h-screen bg-gray-50 p-3 sm:p-6">
       <div className="max-w-6xl mx-auto">
-        <header className="mb-6">
-          <h1 className="text-3xl font-extrabold text-gray-900">
+        <header className="mb-5">
+          <h1 className="text-2xl sm:text-3xl font-extrabold text-gray-900">
             Cazador de Ofertas Oaxaca 🛒
           </h1>
-          <p className="text-gray-600 text-sm mt-1">
+          <p className="text-gray-600 text-xs sm:text-sm mt-1">
             Compara precios y disponibilidad real en tiendas físicas de Oaxaca
           </p>
         </header>
 
-        <section className="bg-white p-4 rounded-xl shadow-sm mb-6 flex flex-col md:flex-row gap-3">
+        <section className="bg-white p-3 sm:p-4 rounded-xl shadow-sm mb-5 flex flex-col md:flex-row gap-3">
           <select
             value={tienda}
             onChange={(e) => setTienda(e.target.value)}
-            className="border rounded-lg px-3 py-2 text-sm text-gray-800 bg-white md:w-56"
+            className="border rounded-lg px-3 py-2.5 text-sm text-gray-800 bg-white w-full md:w-56"
           >
             <option value="todas">🏪 Todas las tiendas</option>
             {tiendasUnicas.map((t) => (
@@ -68,17 +68,17 @@ export default function HomePage() {
             ))}
           </select>
 
-          <form onSubmit={manejarBusqueda} className="flex flex-1 gap-2">
+          <form onSubmit={manejarBusqueda} className="flex flex-1 gap-2 w-full">
             <input
               type="text"
-              placeholder="Buscar producto (ej. atún, leche, aceite)..."
+              placeholder="Buscar (ej. atún, leche, aceite)..."
               value={busqueda}
               onChange={(e) => setBusqueda(e.target.value)}
-              className="border rounded-lg px-4 py-2 text-sm text-gray-800 flex-1"
+              className="border rounded-lg px-3 py-2.5 text-sm text-gray-800 flex-1 min-w-0"
             />
             <button
               type="submit"
-              className="bg-orange-600 text-white px-5 py-2 rounded-lg text-sm font-semibold hover:bg-orange-700"
+              className="bg-orange-600 text-white px-4 sm:px-5 py-2.5 rounded-lg text-sm font-semibold hover:bg-orange-700 shrink-0"
             >
               Buscar
             </button>
@@ -90,13 +90,13 @@ export default function HomePage() {
               setBusqueda('');
               consultarApi('', tienda);
             }}
-            className="bg-gray-200 text-gray-800 px-4 py-2 rounded-lg text-sm font-semibold hover:bg-gray-300"
+            className="bg-gray-200 text-gray-800 px-4 py-2.5 rounded-lg text-sm font-semibold hover:bg-gray-300 w-full md:w-auto"
           >
             🔥 Ofertas del día
           </button>
         </section>
 
-        <div className="flex justify-between items-center mb-4">
+        <div className="flex flex-wrap justify-between items-center gap-2 mb-4">
           <p className="text-sm text-gray-600">
             Mostrando <strong>{listaFiltrada.length}</strong> productos únicos
           </p>
@@ -105,7 +105,7 @@ export default function HomePage() {
               type="checkbox"
               checked={soloOfertas}
               onChange={(e) => setSoloOfertas(e.target.checked)}
-              className="rounded"
+              className="rounded w-4 h-4"
             />
             Mostrar solo con descuento
           </label>
@@ -116,7 +116,7 @@ export default function HomePage() {
             Consultando inventario en Oaxaca...
           </p>
         ) : (
-          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-4">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
             {listaFiltrada.map((prod) => (
               <ProductoCard key={`${prod.tienda}-${prod.id}`} producto={prod} />
             ))}
