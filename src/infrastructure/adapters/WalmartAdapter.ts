@@ -3,7 +3,6 @@ import { Producto } from '@/domain/models/Producto';
 import { SucursalOaxaca } from '@/domain/models/Sucursal';
 import { mapearProductoBodega } from './bodegaMapper';
 import { crearVariablesBodega } from './bodegaQueryVars';
-import { fetchConProxy } from '../http/fetchConProxy';
 
 export class WalmartAdapter implements TiendaAdapter {
   readonly nombreTienda = 'Walmart' as const;
@@ -61,7 +60,7 @@ export class WalmartAdapter implements TiendaAdapter {
       const host = ['https://www', 'walmart', 'com', 'mx'].join('.');
       const url = `${host}/orchestra/snb/graphql/Search/${this.hashQuery}/search?variables=${encodeURIComponent(variables)}`;
 
-      const res = await fetchConProxy(url, this.construirHeaders(sucursal));
+      const res = await fetch(url, { headers: this.construirHeaders(sucursal) });
       const json = await res.json();
       const stacks = json?.data?.search?.searchResult?.itemStacks || [];
       const items = stacks.flatMap((s: any) => s.itemsV2 || s.items || []);
