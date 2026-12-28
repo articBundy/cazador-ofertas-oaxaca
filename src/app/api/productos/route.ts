@@ -4,6 +4,9 @@ import { BodegaAurreraAdapter } from '@/infrastructure/adapters/BodegaAurreraAda
 import { WalmartAdapter } from '@/infrastructure/adapters/WalmartAdapter';
 import { BuscadorOfertasService } from '@/application/services/BuscadorOfertasService';
 
+export const preferredRegion = ['qro1', 'dfw1'];
+export const dynamic = 'force-dynamic';
+
 const servicio = new BuscadorOfertasService([
   new ChedrauiAdapter(),
   new BodegaAurreraAdapter(),
